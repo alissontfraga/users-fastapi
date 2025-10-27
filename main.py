@@ -29,3 +29,38 @@ class User(Base):
 Base.metadata.create_all(engine)
 
 
+#Pydantic Models (Dataclass)
+
+class UserCreate(BaseModel):
+    name:str
+    email:str
+    role:str
+
+# -To protect private information
+class UserResponse(BaseModel):
+    id:int
+    name:str
+    email:str
+    role:str
+
+    class Config:
+        from_attributes = True
+
+
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+    
+
+
+
+
+
+
+
