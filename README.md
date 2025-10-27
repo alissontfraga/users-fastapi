@@ -1,0 +1,1 @@
+Users Rest API made with Python, FastAPI, SQLAlchemy, Pydantic, UV, Uvicorn
